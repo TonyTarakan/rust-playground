@@ -1,0 +1,49 @@
+{
+  "name": "rust-dev",
+  "image": "mcr.microsoft.com/devcontainers/rust:1-bookworm",
+  // Официальный devcontainers feature для дополнительных инструментов
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true
+    }
+  },
+  // Полезно при отладке через CodeLLDB / ptrace-based профилировщиках (perf, strace)
+  "runArgs": [
+    "--cap-add=SYS_PTRACE",
+    "--security-opt",
+    "seccomp=unconfined"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "vadimcn.vscode-lldb",
+        "tamasfe.even-better-toml",
+        "fill-labs.dependi",
+        "usernamehw.errorlens"
+      ],
+      "settings": {
+        "rust-analyzer.testExplorer": false,
+        "rust-analyzer.check.command": "clippy",
+        "rust-analyzer.check.extraArgs": [
+          "--",
+          "-W",
+          "clippy::pedantic"
+        ],
+        "rust-analyzer.inlayHints.lifetimeElisionHints.enable": "always",
+        "rust-analyzer.inlayHints.closureReturnTypeHints.enable": "always",
+        "rust-analyzer.cargo.features": "all",
+        "rust-analyzer.procMacro.enable": true,
+        "editor.formatOnSave": true,
+        "[rust]": {
+          "editor.defaultFormatter": "rust-lang.rust-analyzer"
+        },
+        "lldb.displayFormat": "auto",
+        "lldb.showDisassembly": "never"
+      }
+    }
+  },
+  // Прогреваем toolchain и ставим доп. компоненты сразу при создании контейнера
+  "postCreateCommand": "rustup component add clippy rustfmt rust-src llvm-tools-preview && cargo install cargo-audit cargo-edit cargo-expand",
+  "remoteUser": "vscode"
+}

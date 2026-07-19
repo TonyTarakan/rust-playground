@@ -1,0 +1,28 @@
+[package]
+name = "playground"
+version = "0.1.0"
+edition = "2024"
+
+# [lib] нужен, если хотите тестировать логику отдельно от бинарника
+# (юнит-тесты внутри src/lib.rs, интеграционные — в tests/)
+[lib]
+name = "playground"
+path = "src/lib.rs"
+
+[[bin]]
+name = "playground"
+path = "src/main.rs"
+
+[[bench]]
+name = "benchmark"
+harness = false  # criterion сам управляет harness'ом вместо встроенного test framework
+
+[dependencies]
+# сюда добавляйте зависимости через `cargo add <crate>`
+
+[dev-dependencies]
+criterion = "0.8.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
